@@ -1,9 +1,9 @@
 # SIPRESPRO
 
-Sistem Presensi Profesional berbasis Laravel 11 + TailwindCSS. Dibangun untuk kebutuhan manajemen presensi yang modern, cepat, dan aman.
+Sistem Presensi Profesional berbasis Laravel 12 + TailwindCSS. Dibangun untuk kebutuhan manajemen presensi yang modern, cepat, dan aman.
 
-![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?style=flat-square&logo=laravel)
-![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat-square&logo=php)
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel)
+![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
 ## 🔗 Link Penting
@@ -15,7 +15,7 @@ Sistem Presensi Profesional berbasis Laravel 11 + TailwindCSS. Dibangun untuk ke
 
 | Kategori | Teknologi |
 |----------|-----------|
-| **Backend** | Laravel 11, PHP 8.2+ |
+| **Backend** | Laravel 12, PHP 8.3+ |
 | **Frontend** | Blade, TailwindCSS, Alpine.js |
 | **Library** | Chart.js, Micromodal.js, Font Awesome |
 | **Database** | MySQL (Railway/Local) |
@@ -31,6 +31,9 @@ git clone https://github.com/sanxnn/siprespro.git
 cd siprespro
 ```
 ### 2. Install Dependencies
+
+Gunakan PHP 8.3 atau lebih baru dalam seri 8.x, termasuk PHP 8.5. Modul Excel memerlukan ekstensi PHP GD dan ZIP.
+
 ```bash
 composer install
 npm install && npm run build
