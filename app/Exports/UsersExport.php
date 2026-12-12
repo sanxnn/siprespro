@@ -2,6 +2,7 @@
 namespace App\Exports;
 
 use App\Models\User;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -17,7 +18,7 @@ class UsersExport implements FromCollection, WithHeadings, WithMapping, WithStyl
         $this->roleFilter = $roleFilter;
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         return User::with(['mahasiswa', 'dosen'])
                    ->whereNotIn('role', ['admin'])
@@ -49,7 +50,7 @@ class UsersExport implements FromCollection, WithHeadings, WithMapping, WithStyl
         ];
     }
 
-    public function styles(Worksheet $sheet)
+    public function styles(Worksheet $sheet): array
     {
         return [
             1 => ['font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']], 'fill' => ['fillType' => 'solid', 'startColor' => ['rgb' => '059669']]],

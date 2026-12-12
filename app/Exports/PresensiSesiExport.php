@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -22,7 +23,7 @@ class PresensiSesiExport implements FromCollection, WithHeadings, WithMapping, W
     /**
      * Ambil data mahasiswa beserta status presensinya
      */
-    public function collection()
+    public function collection(): Enumerable
     {
         $pertemuan = DB::table('pertemuan')->where('id', $this->pertemuanId)->first();
 

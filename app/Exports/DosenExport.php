@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Dosen;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -19,7 +20,7 @@ class DosenExport implements FromCollection, WithHeadings, WithMapping, WithStyl
         $this->filters = $filters;
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         return Dosen::with(['user'])
             ->when(isset($this->filters['search']), function($q) {
@@ -49,7 +50,7 @@ class DosenExport implements FromCollection, WithHeadings, WithMapping, WithStyl
         ];
     }
 
-    public function styles(Worksheet $sheet)
+    public function styles(Worksheet $sheet): array
     {
         return [
             1 => [

@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Mahasiswa;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -19,7 +20,7 @@ class MahasiswaExport implements FromCollection, WithHeadings, WithMapping, With
         $this->filters = $filters;
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         return Mahasiswa::with(['user', 'golongan', 'semester'])
             ->when(isset($this->filters['search']), function($q) {
@@ -56,7 +57,7 @@ class MahasiswaExport implements FromCollection, WithHeadings, WithMapping, With
         ];
     }
 
-    public function styles(Worksheet $sheet)
+    public function styles(Worksheet $sheet): array
     {
         return [
             1 => [
