@@ -2,18 +2,25 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_the_home_page_introduces_siprespro(): void
     {
-        $response = $this->get('/');
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeText('Presensi kuliah,')
+            ->assertSee('href="'.route('login', absolute: false).'"', false);
+    }
 
-        $response->assertStatus(200);
+    public function test_login_is_available_at_its_own_route(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSeeText('Selamat Datang')
+            ->assertSee(route('authenticate'));
+
+        $this->get('/admin/dashboard')->assertRedirect(route('login'));
     }
 }

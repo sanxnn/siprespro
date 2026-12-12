@@ -5,6 +5,14 @@
         <h2 class="text-2xl font-semibold mb-2">Selamat Datang</h2>
         <p class="text-slate-500 dark:text-slate-400">Silakan masuk untuk mengakses dashboard presensi</p>
     </div>
+    <a href="{{ route('landing') }}" class="mb-5 inline-flex items-center gap-2 text-sm font-medium text-primary-700 dark:text-primary-300">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali ke beranda
+    </a>
+    @if (session('status'))
+        <p role="status" class="mb-6 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300">
+            {{ session('status') }}
+        </p>
+    @endif
     @if (session('success'))
         <div
             class="bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 px-4 py-3 rounded-xl mb-6 flex items-center gap-2 animate-slide-down">
